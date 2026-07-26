@@ -1,0 +1,225 @@
+[0m23:22:37.287211 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FB5C8947A0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FB5EE9DEE0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FB5E23F4D0>]}
+
+
+============================== 23:22:37.331752 | 727860c1-f93c-450b-8eaf-cfdc2e717dcf ==============================
+[0m23:22:37.331752 [info ] [MainThread]: Running with dbt=1.12.0
+[0m23:22:37.331752 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'maximum_seed_size_mib': '1', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'empty': 'None', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\HP\\.dbt', 'indirect_selection': 'eager', 'hints_enabled': 'True', 'invocation_command': 'dbt init', 'use_experimental_parser': 'False', 'use_colors': 'True', 'log_path': 'logs'}
+[0m23:24:23.597659 [debug] [MainThread]: Starter project path: C:\Users\HP\Desktop\RetailHub_Project\.venv\Lib\site-packages\dbt\include\starter_project
+[0m23:24:23.634744 [info ] [MainThread]: Setting up your profile.
+[0m23:24:28.887114 [debug] [MainThread]: Spark adapter: Setting pyhive.hive logging to ERROR
+[0m23:24:28.888863 [debug] [MainThread]: Spark adapter: Setting thrift.transport logging to ERROR
+[0m23:24:28.888863 [debug] [MainThread]: Spark adapter: Setting thrift.protocol logging to ERROR
+[0m23:24:32.051639 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+DLL load failed while importing reshape: An Application Control policy has blocked this file.
+[0m23:24:32.061435 [error] [MainThread]: Traceback (most recent call last):
+  File "C:\Users\HP\Desktop\RetailHub_Project\.venv\Lib\site-packages\dbt\cli\requires.py", line 190, in wrapper
+    result, success = func(*args, **kwargs)
+                      ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Desktop\RetailHub_Project\.venv\Lib\site-packages\dbt\cli\requires.py", line 136, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Desktop\RetailHub_Project\.venv\Lib\site-packages\dbt\cli\main.py", line 503, in init
+    results = task.run()
+              ^^^^^^^^^^
+  File "C:\Users\HP\Desktop\RetailHub_Project\.venv\Lib\site-packages\dbt\task\init.py", line 360, in run
+    self.setup_profile(profile_name)
+  File "C:\Users\HP\Desktop\RetailHub_Project\.venv\Lib\site-packages\dbt\task\init.py", line 264, in setup_profile
+    self.create_profile_from_target(adapter, profile_name=profile_name)
+  File "C:\Users\HP\Desktop\RetailHub_Project\.venv\Lib\site-packages\dbt\task\init.py", line 174, in create_profile_from_target
+    load_plugin(adapter)
+  File "C:\Users\HP\Desktop\RetailHub_Project\.venv\Lib\site-packages\dbt\adapters\factory.py", line 239, in load_plugin
+    return FACTORY.load_plugin(name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Desktop\RetailHub_Project\.venv\Lib\site-packages\dbt\adapters\factory.py", line 68, in load_plugin
+    mod: Any = import_module("." + name, "dbt.adapters")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\importlib\__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "C:\Users\HP\Desktop\RetailHub_Project\.venv\Lib\site-packages\dbt\adapters\databricks\__init__.py", line 3, in <module>
+    from dbt.adapters.databricks.impl import DatabricksAdapter
+  File "C:\Users\HP\Desktop\RetailHub_Project\.venv\Lib\site-packages\dbt\adapters\databricks\impl.py", line 41, in <module>
+    from dbt.adapters.databricks.connections import DatabricksConnectionManager
+  File "C:\Users\HP\Desktop\RetailHub_Project\.venv\Lib\site-packages\dbt\adapters\databricks\connections.py", line 31, in <module>
+    from dbt.adapters.databricks.events.connection_events import (
+  File "C:\Users\HP\Desktop\RetailHub_Project\.venv\Lib\site-packages\dbt\adapters\databricks\events\connection_events.py", line 4, in <module>
+    from databricks.sql.client import Connection
+  File "C:\Users\HP\Desktop\RetailHub_Project\.venv\Lib\site-packages\databricks\sql\client.py", line 3, in <module>
+    import pandas
+  File "C:\Users\HP\Desktop\RetailHub_Project\.venv\Lib\site-packages\pandas\__init__.py", line 58, in <module>
+    from pandas.core.api import (
+  File "C:\Users\HP\Desktop\RetailHub_Project\.venv\Lib\site-packages\pandas\core\api.py", line 46, in <module>
+    from pandas.core.groupby import (
+  File "C:\Users\HP\Desktop\RetailHub_Project\.venv\Lib\site-packages\pandas\core\groupby\__init__.py", line 1, in <module>
+    from pandas.core.groupby.generic import (
+  File "C:\Users\HP\Desktop\RetailHub_Project\.venv\Lib\site-packages\pandas\core\groupby\generic.py", line 64, in <module>
+    from pandas.core.frame import DataFrame
+  File "C:\Users\HP\Desktop\RetailHub_Project\.venv\Lib\site-packages\pandas\core\frame.py", line 186, in <module>
+    from pandas.core.series import Series
+  File "C:\Users\HP\Desktop\RetailHub_Project\.venv\Lib\site-packages\pandas\core\series.py", line 31, in <module>
+    from pandas._libs import (
+ImportError: DLL load failed while importing reshape: An Application Control policy has blocked this file.
+
+[0m23:24:32.064490 [debug] [MainThread]: Command `dbt init` failed at 23:24:32.064490 after 114.98 seconds
+[0m23:24:32.065480 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FB5C7D9610>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FB7392E390>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FB732FF830>]}
+[0m23:24:32.065480 [debug] [MainThread]: Flushing usage events
+[0m23:24:33.551609 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m23:24:58.181838 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000027ADD584A40>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000027ADF9587D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000027ADF95BC20>]}
+
+
+============================== 23:24:58.191435 | c87968b3-d239-484e-91de-2e8618c4ec12 ==============================
+[0m23:24:58.191435 [info ] [MainThread]: Running with dbt=1.12.0
+[0m23:24:58.198041 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'maximum_seed_size_mib': '1', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'version_check': 'True', 'printer_width': '80', 'write_json': 'True', 'empty': 'None', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'profiles_dir': 'C:\\Users\\HP\\.dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'indirect_selection': 'eager', 'hints_enabled': 'True', 'use_colors': 'True', 'use_experimental_parser': 'False', 'invocation_command': 'dbt init', 'log_path': 'logs'}
+[0m23:25:04.952065 [debug] [MainThread]: Starter project path: C:\Users\HP\Desktop\RetailHub_Project\.venv\Lib\site-packages\dbt\include\starter_project
+[0m23:25:04.982636 [info ] [MainThread]: Setting up your profile.
+[0m23:25:07.641687 [debug] [MainThread]: Spark adapter: Setting pyhive.hive logging to ERROR
+[0m23:25:07.641687 [debug] [MainThread]: Spark adapter: Setting thrift.transport logging to ERROR
+[0m23:25:07.641687 [debug] [MainThread]: Spark adapter: Setting thrift.protocol logging to ERROR
+[0m23:25:08.284448 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+DLL load failed while importing reshape: An Application Control policy has blocked this file.
+[0m23:25:08.301420 [error] [MainThread]: Traceback (most recent call last):
+  File "C:\Users\HP\Desktop\RetailHub_Project\.venv\Lib\site-packages\dbt\cli\requires.py", line 190, in wrapper
+    result, success = func(*args, **kwargs)
+                      ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Desktop\RetailHub_Project\.venv\Lib\site-packages\dbt\cli\requires.py", line 136, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Desktop\RetailHub_Project\.venv\Lib\site-packages\dbt\cli\main.py", line 503, in init
+    results = task.run()
+              ^^^^^^^^^^
+  File "C:\Users\HP\Desktop\RetailHub_Project\.venv\Lib\site-packages\dbt\task\init.py", line 360, in run
+    self.setup_profile(profile_name)
+  File "C:\Users\HP\Desktop\RetailHub_Project\.venv\Lib\site-packages\dbt\task\init.py", line 264, in setup_profile
+    self.create_profile_from_target(adapter, profile_name=profile_name)
+  File "C:\Users\HP\Desktop\RetailHub_Project\.venv\Lib\site-packages\dbt\task\init.py", line 174, in create_profile_from_target
+    load_plugin(adapter)
+  File "C:\Users\HP\Desktop\RetailHub_Project\.venv\Lib\site-packages\dbt\adapters\factory.py", line 239, in load_plugin
+    return FACTORY.load_plugin(name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Desktop\RetailHub_Project\.venv\Lib\site-packages\dbt\adapters\factory.py", line 68, in load_plugin
+    mod: Any = import_module("." + name, "dbt.adapters")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\importlib\__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "C:\Users\HP\Desktop\RetailHub_Project\.venv\Lib\site-packages\dbt\adapters\databricks\__init__.py", line 3, in <module>
+    from dbt.adapters.databricks.impl import DatabricksAdapter
+  File "C:\Users\HP\Desktop\RetailHub_Project\.venv\Lib\site-packages\dbt\adapters\databricks\impl.py", line 41, in <module>
+    from dbt.adapters.databricks.connections import DatabricksConnectionManager
+  File "C:\Users\HP\Desktop\RetailHub_Project\.venv\Lib\site-packages\dbt\adapters\databricks\connections.py", line 31, in <module>
+    from dbt.adapters.databricks.events.connection_events import (
+  File "C:\Users\HP\Desktop\RetailHub_Project\.venv\Lib\site-packages\dbt\adapters\databricks\events\connection_events.py", line 4, in <module>
+    from databricks.sql.client import Connection
+  File "C:\Users\HP\Desktop\RetailHub_Project\.venv\Lib\site-packages\databricks\sql\client.py", line 3, in <module>
+    import pandas
+  File "C:\Users\HP\Desktop\RetailHub_Project\.venv\Lib\site-packages\pandas\__init__.py", line 58, in <module>
+    from pandas.core.api import (
+  File "C:\Users\HP\Desktop\RetailHub_Project\.venv\Lib\site-packages\pandas\core\api.py", line 46, in <module>
+    from pandas.core.groupby import (
+  File "C:\Users\HP\Desktop\RetailHub_Project\.venv\Lib\site-packages\pandas\core\groupby\__init__.py", line 1, in <module>
+    from pandas.core.groupby.generic import (
+  File "C:\Users\HP\Desktop\RetailHub_Project\.venv\Lib\site-packages\pandas\core\groupby\generic.py", line 64, in <module>
+    from pandas.core.frame import DataFrame
+  File "C:\Users\HP\Desktop\RetailHub_Project\.venv\Lib\site-packages\pandas\core\frame.py", line 186, in <module>
+    from pandas.core.series import Series
+  File "C:\Users\HP\Desktop\RetailHub_Project\.venv\Lib\site-packages\pandas\core\series.py", line 31, in <module>
+    from pandas._libs import (
+ImportError: DLL load failed while importing reshape: An Application Control policy has blocked this file.
+
+[0m23:25:08.301420 [debug] [MainThread]: Command `dbt init` failed at 23:25:08.301420 after 10.49 seconds
+[0m23:25:08.301420 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000027ADD584A40>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000027AF27D9040>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000027AF277E120>]}
+[0m23:25:08.301420 [debug] [MainThread]: Flushing usage events
+[0m23:25:09.547384 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m23:36:13.017960 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025FAFA19BE0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025FB243D0D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025FB012C350>]}
+
+
+============================== 23:36:13.023700 | 466dcc64-8a30-41cd-b67d-6c59ac601999 ==============================
+[0m23:36:13.023700 [info ] [MainThread]: Running with dbt=1.12.0
+[0m23:36:13.026486 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'maximum_seed_size_mib': '1', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'empty': 'None', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\HP\\.dbt', 'invocation_command': 'dbt init', 'hints_enabled': 'True', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'use_colors': 'True', 'log_path': 'logs'}
+[0m23:36:21.854140 [info ] [MainThread]: A project called retailhub already exists here.
+[0m23:36:21.854140 [debug] [MainThread]: Command `dbt init` succeeded at 23:36:21.854140 after 9.27 seconds
+[0m23:36:21.858930 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025FB2497620>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025FB412D550>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025FB1A2EF30>]}
+[0m23:36:21.858930 [debug] [MainThread]: Flushing usage events
+[0m23:36:23.530565 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m23:36:46.253860 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001B620219BE0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001B620A35970>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001B622E79160>]}
+
+
+============================== 23:36:46.256985 | 65f1029f-7844-4ac1-82a8-426c393bfcc7 ==============================
+[0m23:36:46.256985 [info ] [MainThread]: Running with dbt=1.12.0
+[0m23:36:46.256985 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'maximum_seed_size_mib': '1', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'None', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'profiles_dir': 'C:\\Users\\HP\\.dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'use_colors': 'True', 'hints_enabled': 'True', 'invocation_command': 'dbt init', 'use_experimental_parser': 'False', 'indirect_selection': 'eager', 'log_path': 'logs'}
+[0m23:36:53.088777 [debug] [MainThread]: Starter project path: C:\Users\HP\Desktop\RetailHub_Project\.venv\Lib\site-packages\dbt\include\starter_project
+[0m23:36:53.123422 [info ] [MainThread]: Setting up your profile.
+[0m23:36:57.028888 [debug] [MainThread]: Spark adapter: Setting pyhive.hive logging to ERROR
+[0m23:36:57.028888 [debug] [MainThread]: Spark adapter: Setting thrift.transport logging to ERROR
+[0m23:36:57.028888 [debug] [MainThread]: Spark adapter: Setting thrift.protocol logging to ERROR
+[0m23:39:29.548807 [info ] [MainThread]: Profile retailhub written to C:\Users\HP\.dbt\profiles.yml using target's profile_template.yml and your supplied values.
+[0m23:39:29.571442 [info ] [MainThread]: Running dbt debug to validate the project...
+[0m23:39:29.571442 [info ] [MainThread]: dbt version: 1.12.0
+[0m23:39:29.571442 [info ] [MainThread]: python version: 3.12.9
+[0m23:39:29.571442 [info ] [MainThread]: python path: C:\Users\HP\Desktop\RetailHub_Project\.venv\Scripts\python.exe
+[0m23:39:29.571442 [info ] [MainThread]: os info: Windows-11-10.0.26200-SP0
+[0m23:39:29.639050 [info ] [MainThread]: Using profiles dir at C:\Users\HP\.dbt
+[0m23:39:29.639050 [info ] [MainThread]: Using profiles.yml file at C:\Users\HP\.dbt\profiles.yml
+[0m23:39:29.644507 [info ] [MainThread]: Using dbt_project.yml file at C:\Users\HP\Desktop\RetailHub_Project\retailhub\dbt_project.yml
+[0m23:39:29.644507 [info ] [MainThread]: adapter type: databricks
+[0m23:39:29.644507 [info ] [MainThread]: adapter version: 1.10.9
+[0m23:39:29.789203 [info ] [MainThread]: Configuration:
+[0m23:39:29.789203 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m23:39:29.789203 [info ] [MainThread]:   dbt_project.yml file [[32mOK found and valid[0m]
+[0m23:39:29.789203 [info ] [MainThread]: Required dependencies:
+[0m23:39:29.789203 [debug] [MainThread]: Executing "git --help"
+[0m23:39:29.851144 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--no-lazy-fetch]\n           [--no-optional-locks] [--no-advice] [--bare] [--git-dir=<path>]\n           [--work-tree=<path>] [--namespace=<name>] [--config-env=<name>=<envvar>]\n           <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone      Clone a repository into a new directory\n   init       Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add        Add file contents to the index\n   mv         Move or rename a file, a directory, or a symlink\n   restore    Restore working tree files\n   rm         Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect     Use binary search to find the commit that introduced a bug\n   diff       Show changes between commits, commit and working tree, etc\n   grep       Print lines matching a pattern\n   log        Show commit logs\n   show       Show various types of objects\n   status     Show the working tree status\n\ngrow, mark and tweak your common history\n   backfill   Download missing objects in a partial clone\n   branch     List, create, or delete branches\n   commit     Record changes to the repository\n   history    EXPERIMENTAL: Rewrite history\n   merge      Join two or more development histories together\n   rebase     Reapply commits on top of another base tip\n   reset      Set `HEAD` or the index to a known state\n   switch     Switch branches\n   tag        Create, list, delete or verify tags\n\ncollaborate (see also: git help workflows)\n   fetch      Download objects and refs from another repository\n   pull       Fetch from and integrate with another repository or a local branch\n   push       Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m23:39:29.851144 [debug] [MainThread]: STDERR: "b''"
+[0m23:39:29.855183 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m23:39:29.855183 [info ] [MainThread]: Connection:
+[0m23:39:29.855183 [info ] [MainThread]:   host: dbc-a66d7409-1d6d.cloud.databricks.com
+[0m23:39:29.855183 [info ] [MainThread]:   http_path: /sql/1.0/warehouses/471a7a4a63048140
+[0m23:39:29.858877 [info ] [MainThread]:   catalog: retailhub
+[0m23:39:29.858877 [info ] [MainThread]:   schema: gold
+[0m23:39:29.858877 [info ] [MainThread]: Registered adapter: databricks=1.10.9
+[0m23:39:30.501027 [debug] [MainThread]: Databricks adapter: DatabricksDBTConnection(session-id=None, name=debug) - Creating connection
+[0m23:39:30.501027 [debug] [MainThread]: Acquiring new databricks connection 'debug'
+[0m23:39:30.501027 [debug] [MainThread]: Using databricks connection "debug"
+[0m23:39:30.501027 [debug] [MainThread]: On debug: select 1 as id
+[0m23:39:30.501027 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m23:39:32.899154 [debug] [MainThread]: Databricks adapter: Connection(session-id=01f1891d-2683-151c-9a5f-ba621c11c7bb) - Created
+[0m23:39:43.083349 [debug] [MainThread]: SQL status: OK in 12.580 seconds
+[0m23:39:43.087147 [debug] [MainThread]: Databricks adapter: Cursor(session-id=01f1891d-2683-151c-9a5f-ba621c11c7bb, command-id=01f1891d-2758-17ba-b432-1cc02fb64976) - Closing
+[0m23:39:43.450557 [debug] [MainThread]: On debug: Close
+[0m23:39:43.450557 [debug] [MainThread]: Databricks adapter: Connection(session-id=01f1891d-2683-151c-9a5f-ba621c11c7bb) - Closing
+[0m23:39:43.740398 [info ] [MainThread]:   Connection test: [[32mOK connection ok[0m]
+
+[0m23:39:43.742414 [info ] [MainThread]: [32mAll checks passed![0m
+[0m23:39:43.742414 [info ] [MainThread]: Your new dbt project "retailhub" was created!
+Initialized new project in C:\Users\HP\Desktop\RetailHub_Project\retailhub\retailhub
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m23:39:43.748968 [debug] [MainThread]: Command `dbt init` succeeded at 23:39:43.747458 after 177.67 seconds
+[0m23:39:43.748968 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001B620219BE0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001B621E62810>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001B624AB40B0>]}
+[0m23:39:43.748968 [debug] [MainThread]: Flushing usage events
+[0m23:39:45.672106 [debug] [MainThread]: An error was encountered while trying to flush usage events

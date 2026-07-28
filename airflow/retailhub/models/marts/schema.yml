@@ -1,0 +1,88 @@
+version: 2
+
+models:
+  - name: dim_product
+    description: "Product dimension, SCD Type 1 (current state only, no history)."
+    columns:
+      - name: product_id
+        tests: [unique, not_null]
+
+  - name: dim_seller
+    description: "Seller dimension, SCD Type 1."
+    columns:
+      - name: seller_id
+        tests: [unique, not_null]
+
+  - name: dim_customer_current
+    description: "Current-state view of the SCD Type 2 customer snapshot -- one row per customer, always their latest known address."
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+
+  - name: dim_date
+    description: "Calendar dimension spanning the full order history."
+    columns:
+      - name: date_id
+        tests: [unique, not_null]
+
+  - name: fact_order_items
+    description: "Grain: one row per order line item. The core star-schema fact table."
+    columns:
+      - name: fact_order_item_id
+        tests: [unique, not_null]
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customer_current')
+              field: customer_id
+      - name: product_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_product')
+              field: product_id
+      - name: seller_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_seller')
+              field: seller_id
+      - name: price
+        tests:
+          - value_within_range: {min_value: 0, inclusive: false}
+
+  - name: obt_orders
+    description: "One Big Table -- fully denormalized order line items for self-service BI."
+    columns:
+      - name: fact_order_item_id
+        tests: [unique, not_null]
+
+  - name: monthly_revenue
+    description: "Revenue, orders, and AOV by calendar month, excluding cancelled/unavailable orders."
+    columns:
+      - name: revenue
+        tests:
+          - value_within_range: {min_value: 0, inclusive: true}
+
+  - name: category_performance
+    columns:
+      - name: product_category
+        tests: [unique, not_null]
+
+  - name: seller_performance
+    columns:
+      - name: seller_id
+        tests: [unique, not_null]
+
+  - name: customer_ltv
+    columns:
+      - name: customer_unique_id
+        tests: [unique, not_null]
+
+  - name: review_summary
+    columns:
+      - name: review_score
+        tests:
+          - unique
+          - accepted_values: {values: [1, 2, 3, 4, 5]}

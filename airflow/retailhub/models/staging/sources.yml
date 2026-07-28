@@ -1,0 +1,41 @@
+version: 2
+
+sources:
+  - name: silver
+    database: retailhub
+    schema: silver
+    description: "Cleaned, deduplicated, merged tables written by notebooks/3_silver.py"
+    tables:
+      - name: customers
+        columns:
+          - name: customer_id
+            tests: [not_null, unique]
+      - name: sellers
+        columns:
+          - name: seller_id
+            tests: [not_null, unique]
+      - name: products
+        columns:
+          - name: product_id
+            tests: [not_null, unique]
+      - name: orders
+        columns:
+          - name: order_id
+            tests: [not_null]
+          - name: customer_id
+            tests: [not_null]
+      - name: order_items
+        columns:
+          - name: order_id
+            tests: [not_null]
+          - name: product_id
+            tests: [not_null]
+      - name: payments
+        columns:
+          - name: order_id
+            tests: [not_null]
+      - name: reviews
+        columns:
+          - name: review_id
+            tests: [not_null]
+      - name: category_translation

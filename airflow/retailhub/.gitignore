@@ -1,0 +1,9 @@
+
+target/
+dbt_packages/
+logs/
+.env
+profiles.yml/
+.user.yml/
+retailhub/profiles.yml
+retailhub/.user.yml

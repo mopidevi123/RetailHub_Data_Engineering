@@ -1,0 +1,24 @@
+# dbt profiles (contains secrets)
+**/profiles.yml
+
+# Environment files
+**/.env
+
+# Airflow logs
+airflow/logs/
+
+# Python cache
+**/__pycache__/
+*.pyc
+
+# dbt logs
+**/logs/
+
+# Databricks local files
+.databricks/
+
+# dbt user settings
+**/.user.yml
+
+# dbt logs
+**/logs/
